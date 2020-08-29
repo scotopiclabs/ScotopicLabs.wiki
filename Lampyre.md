@@ -20,13 +20,15 @@ Les fichiers de paramètres doivent strictement se conformer à la syntaxe Pytho
 
 ## Paramètres généraux
 
-Paramètre | Type | Description
-----------|------|------------
-ID | String | Identification du jeu de paramètre
+Paramètre | Type | Statut | Description
+----------|------|--------|------------
+`ID` | String | Obligatoire | Identification du jeu de paramètre. Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.
 
-`ID                 = "Drôme"                # Identification du jeu de paramètres`
-`input_dir = ''                              # Dossier contenant les données`
-                                            `# Tableau des fichiers à traiter`
-`input_files = [`
-    `'D:/DarkSkyLab/01 - Etudes/29 IPAMAC/a3 - Pilat/2020-06-17 Données points lumineux Drôme/Points lumineux Drôme.shp'`
-`]`
+```
+ID                 = "Drôme"                # Identification du jeu de paramètres
+input_dir = ''                              # Dossier contenant les données
+                                            # Tableau des fichiers à traiter
+input_files = [
+    'D:/DarkSkyLab/01 - Etudes/29 IPAMAC/a3 - Pilat/2020-06-17 Données points lumineux Drôme/Points lumineux Drôme.shp'
+]
+```
