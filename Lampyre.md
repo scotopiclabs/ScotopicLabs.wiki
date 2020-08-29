@@ -6,4 +6,10 @@ Le processus de traitement Lampyre doit est paramétré afin de décrire le form
 
 # Syntaxe de lancement
 
-Le traitement Lampyre doit être lancé depuis le dossier où se trouve le script `lampyre.py`. 
+Le traitement Lampyre doit être lancé depuis le dossier où se trouve le script `lampyre.py`. Le nom du fichier de paramètres, qui peut être quelconque au choix de l'utilisateur, doit posséder une extension `.py`. Le lancement de la commande se fait en spécifiant en unique argument du script le nom du fichier de paramètres sans indiquer l'extension `.py`. La syntaxe de lancement est donc:
+
+`python lampyre.py <nom du fichier de paramètres>`
+
+Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.py`, le lancement du traitement se fait avec la commande suivante:
+
+`python lampyre.py params_verdun`
