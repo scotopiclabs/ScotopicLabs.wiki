@@ -32,6 +32,7 @@ params_id          = "Verdun"               # Identification du jeu de paramètr
 input_dir = ''                              # Dossier contenant les données
                                             # Tableau des fichiers à traiter
 input_files = [
-    'D:/Data/2020-06-17 Données points lumineux Verdun/Points lumineux Verdun.shp'
+    'D:/Data/2020-06-17 Données points lumineux Verdun/Points lumineux Verdun 1.shp',
+    'D:/Data/2020-06-17 Données points lumineux Verdun/Points lumineux Verdun 2.shp'
 ]
 ```
