@@ -16,19 +16,19 @@ Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.
 
 # Syntaxe du fichier de paramètres
 
-Les fichiers de paramètres doivent strictement se conformer à la syntaxe Python 3. Ils sont directement importés par le script Lampyre, et chaque paramètre peut donc être vu comme une variable globale Python.
+Les fichiers de paramètres doivent strictement se conformer à la syntaxe Python 3. Ils sont directement importés par le script Lampyre, et chaque paramètre peut donc être vu comme une variable globale Python. Les noms des paramètres sont systématiquement en minuscules. 
 
 ## Paramètres généraux
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
-`ID` | string | Obligatoire | Identification du jeu de paramètre. Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.
-`input_dir` | string | Optionnel | Chemin d'accès au dossier qui contient les données à traiter. Ce paramètre peut être utilisé si l'on a plusieurs fichiers de données à traiter et que l'on ne souhaite pas répéter pour chaque fichier le chemin d'accès.
+`params_id` | string | Obligatoire | Identification du jeu de paramètre. Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.
+`input_dir` | string | Optionnel | Chemin d'accès au dossier qui contient les données à traiter. Ce paramètre peut être utilisé si l'on a plusieurs fichiers de données à traiter et que l'on ne souhaite pas répéter pour chaque fichier le chemin d'accès. Si on ne souhaite pas l'utiliser, ce paramètre doit être une chaîne de caractères vide de la forme `''` ou `""`.
 `input_file` | string list | Obligatoire | Liste des fichiers à traiter durant le processus Lampyre. Il s'agit d'une liste de chaîne de caractères, chaque élément de cette liste représentant un fichier à traiter (les wildcards ne sont pas admis). La spécification du fichier peut inclure le chemin d'accès complet. Si ce dernier n'est pas fourni, soit le fichier de données est dans le même dossier que le script Lampyre (ce qui n'est pas conseillé), soit le paramètre `input_dir` doit être défini (qui spécifie le chemin d'accès de tous les fichiers à traiter).
 
 _Exemple:_
 ```
-ID                 = "Verdun"               # Identification du jeu de paramètres
+params_id          = "Verdun"               # Identification du jeu de paramètres
 input_dir = ''                              # Dossier contenant les données
                                             # Tableau des fichiers à traiter
 input_files = [
