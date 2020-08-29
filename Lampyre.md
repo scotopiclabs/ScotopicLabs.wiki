@@ -22,13 +22,16 @@ Les fichiers de paramètres doivent strictement se conformer à la syntaxe Pytho
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
-`ID` | String | Obligatoire | Identification du jeu de paramètre. Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.
+`ID` | string | Obligatoire | Identification du jeu de paramètre. Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.
+`input_dir` | string | Optionnel | Chemin d'accès au dossier qui contient les données à traiter. Ce paramètre peut être utilisé si l'on a plusieurs fichiers de données à traiter et que l'on ne souhaite pas répéter pour chaque fichier le chemin d'accès.
+`input_file` | string list | Obligatoire | Liste des fichiers à traiter durant le processus Lampyre. Il s'agit d'une liste de chaîne de caractères, chaque élément de cette liste représentant un fichier à traiter (les wildcards ne sont pas admis). La spécification du fichier peut inclure le chemin d'accès complet. Si ce dernier n'est pas fourni, soit le fichier de données est dans le même dossier que le script Lampyre (ce qui n'est pas conseillé), soit le paramètre `input_dir` doit être défini (qui spécifie le chemin d'accès de tous les fichiers à traiter).
 
+_Exemple:_
 ```
-ID                 = "Drôme"                # Identification du jeu de paramètres
+ID                 = "Verdun"               # Identification du jeu de paramètres
 input_dir = ''                              # Dossier contenant les données
                                             # Tableau des fichiers à traiter
 input_files = [
-    'D:/DarkSkyLab/01 - Etudes/29 IPAMAC/a3 - Pilat/2020-06-17 Données points lumineux Drôme/Points lumineux Drôme.shp'
+    'D:/Data/2020-06-17 Données points lumineux Verdun/Points lumineux Verdun.shp'
 ]
 ```
