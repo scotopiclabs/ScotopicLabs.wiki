@@ -16,3 +16,17 @@ Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.
 
 # Syntaxe du fichier de paramètres
 
+Les fichiers de paramètres doivent strictement se conformer à la syntaxe Python 3. Ils sont directement importés par le script Lampyre, et chaque paramètre peut donc être vu comme une variable globale Python.
+
+## Paramètres généraux
+
+Paramètre | Type | Description
+----------|------|------------
+ID | String | Identification du jeu de paramètre
+
+`ID                 = "Drôme"                # Identification du jeu de paramètres`
+`input_dir = ''                              # Dossier contenant les données`
+                                            `# Tableau des fichiers à traiter`
+`input_files = [`
+    `'D:/DarkSkyLab/01 - Etudes/29 IPAMAC/a3 - Pilat/2020-06-17 Données points lumineux Drôme/Points lumineux Drôme.shp'`
+`]`
