@@ -38,4 +38,4 @@ Paramètre | Type | Statut | Description
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
-`input_format` | string | Obligatoire | **Définition du format d'entrée du ou des fichiers à traiter.**<br>Plusieurs formats d'entrée sont possibles:<br>- `XLS`: Format Excel<br>- `CSV`: Format texte avec un séparateur spécifique.
+`input_format` | string | Obligatoire | **Définition du format d'entrée du ou des fichiers à traiter.**<br>Plusieurs formats d'entrée sont possibles:<br>- `XLS`: Format Excel<br>- `CSV`: Format texte avec un séparateur spécifique<br>- `DBF`: Format de base de données DBase<br>- `SHP`: Format shapefile<br>- `GPKG`: Format GeoPackage.<br><br>_Exemple:_<br>```input_format = 'SHP'"```
