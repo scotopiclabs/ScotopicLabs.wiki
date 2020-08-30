@@ -50,4 +50,23 @@ Paramètre | Type | Statut | Description
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
+`col_filter` | string | Optionnel | **Spécification du nom de la colonne pour filtrer les données.**<br> Ce paramètre doit être utilisé conjointement avec la liste `filter_remove` qui permet d'indiquer les valeurs provoquant l"limination des enregistrements.
+`col_insee` | string | Optionnel | **Spécification du nom de la colonne qui contient le code INSEE de la commune.**<br>D'autres méthodes existent poutr déterminer le code INSEE si cette information n'est pas disponible dans les fichiers de données.
+`col_name` | string | Optionnel | **Spécification du nom de la colonne qui contient le nom de l'agglomération.**<br>D'autres méthodes existent poutr déterminer le nom de la commune si cette information n'est pas disponible dans les fichiers de données.
+`col_reference` | string | Optionnel | **Spécification du nom de la colonne qui contient la référence du point lumineux.**<br>La référence doit être unique pour chaque point lumineux.
+`col_latitude` | string | Optionnel | **Spécification du nom de la colonne qui contient la latitude.**<br>Un des couples (`col_latitude`, `col_longitude`) ou (`col_x`, `col_y`), ou bien le paramètre `col_point`, doit nécessairement être défini pour les fichiers de données au format CSV ou XLS. Ce n'est pas le cas pour les fichiers SHP ou GPKG qui peuvent intégrer le géoréférencement des points dans la "géométrie" du fichier.
+`col_longitude` | string | Optionnel | **Spécification du nom de la colonne qui contient la longitude.**<br>
+`col_x` | string | Optionnel | **Spécification du nom de la colonne qui contient la coordonnée X.**<br>Les coordonnées (X, Y) des points lumineux peuvent être extrait à l'aide de ces paramètres uniquement pour les fichiers de données au format CSV ou XLS. Si ces paramètres sont utilisés, le paramètre `source_crs` doit être renseigné de manière à pouvoir transformer les coordonnées (X, Y) en coordonnées géographiques WGS 84.
+`col_y` | string | Optionnel | **Spécification du nom de la colonne qui contient la coordonnée Y.**<br>
+`col_point` | string | Optionnel | **Spécification du nom de la colonne qui contient les coordonnées sous la forme POINT(x y e1 e2).**<br>L'utilisation de ce champ est incompatibles avec l'utilisation des champs `col_latitude`, `col_longitude`, `col_x` et `col_y`. Il requiert impérativement que le champ `point_source_crs` soit renseigné lui aussi.
+`col_height` | string | Optionnel | **Spécification du nom de la colonne qui contient la hauteur du dispositif.**<br>
+`col_lamp` | string | Optionnel | **Spécification du nom de la colonne qui contient le type de la lampe.**<br>
+`col_power` | string | Optionnel | **Spécification du nom de la colonne qui contient la puissance.**<br>
+`col_power_alt` | string | Optionnel | **Spécification du nom de la colonne qui contient la puissance (seconde option en cas le premier item est à 0).**<br>
+`col_flux` | string | Optionnel | **Spécification du nom de la colonne qui contient le flux lumineux en lumens.**<br>
+`col_ulr` | string | Optionnel | **Spécification du nom de la colonne qui contient le ULR.**<br>
+`col_ctemp` | string | Optionnel | **Spécification du nom de la colonne qui contient la température de couleur.**<br>
+`col_streetlight` | string | Optionnel | **Spécification du nom de la colonne qui contient le type du luminaire.**<br>
+`col_comment` | string | Optionnel | **Spécification du nom de la colonne qui contient un commentaire.**<br>
+`col_tag` | string | Optionnel | **Spécification du nom de la colonne qui contient un tag (ou bien une déclaration d'assemblage).**<br>
 
