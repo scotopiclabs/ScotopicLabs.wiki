@@ -18,13 +18,14 @@ Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.
 
 Les fichiers de paramètres doivent strictement se conformer à la syntaxe Python 3. Ils sont directement importés par le script Lampyre, et chaque paramètre peut donc être vu comme une variable globale Python. Les noms des paramètres sont systématiquement en minuscules. Même si la plupart des paramètres sont indiqués comme optionnels, il faut malgré tout qu'il soient déclarés (une chaîne de caractères vide doit être fournie sous la forme `''` ou `""` ou bien s'il s'agit d'une liste une liste vide doit être fournie sous la forme `[]`).
 
-## Paramètres sur les données fournies en entrée
+## Paramètres sur les entrées et sorties
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
 `params_id` | string | Obligatoire | **Identification du jeu de paramètre.**<br>Il s'agit d'une chaîne de caractère quelconque qui identifie le jeu de paramètres défini.<br><br>_Exemple:_<br>```params_id = "Marseille"```
 `input_dir` | string | Optionnel | **Chemin d'accès au dossier qui contient les données à traiter.**<br>Ce paramètre peut être utilisé si l'on a plusieurs fichiers de données à traiter et que l'on ne souhaite pas répéter pour chaque fichier le chemin d'accès. Si on ne souhaite pas l'utiliser, ce paramètre doit être une chaîne de caractères vide de la forme `''` ou `""`.<br><br>_Exemple:_<br>```input_dir = 'D:/data/2020-07-07 Données de points lumineux/Shapefiles'```
 `input_file` | string list | Obligatoire | **Liste des fichiers à traiter durant le processus Lampyre.**<br>Il s'agit d'une liste de chaîne de caractères, chaque élément de cette liste représentant un fichier à traiter (les wildcards ne sont pas admis). La spécification du fichier peut inclure le chemin d'accès complet. Si ce dernier n'est pas fourni, soit le fichier de données est dans le même dossier que le script Lampyre (ce qui n'est pas conseillé), soit le paramètre `input_dir` doit être défini (qui spécifie le chemin d'accès de tous les fichiers à traiter).<br><br>_Exemple:_<br>```input_files = ['Bouc_Bel_Air_Pl.shp', 'Pelissanne_PL.shp', 'Saint_Martin_de_Crau_PL.shp']```
+`output_file `| string | Optionnel | **Nom du fichier texte de sortie.**<br>Le nom du fichier de sortie peut être un simple nom de fichier, auquel cas il est créé dans le dossier où se trouve le script Lampyre. Il peut aussi inclure un chemin d'accès pour produire le fichier de sortie dans un autre dossier. Si ce paramètre est une chaîne vide, le nom du, ou des fichiers d'entrée, spécifié à l'aide du paramètre `input_file` est utilisé pour créer le, ou les fichiers de sortie. La chaîne de caractère `lampyre_ `est ajoutée en tête du nom de fichier et l'extension `.txt` est utilisée. <br><br>_Exemple:_<br>```output_file = './marseille.txt'```
 
 ## Paramètres sur les communes
 
