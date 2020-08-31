@@ -71,3 +71,25 @@ Paramètre | Type | Statut | Description
 `col_comment` | string | Optionnel | **Spécification du nom de la colonne qui contient un commentaire.**<br>La valeur du champ peut être une chaîne de caractères quelconque.
 `col_tag` | string | Optionnel | **Spécification du nom de la colonne qui contient un tag.**<br>La valeur du champ peut être une chaîne de caractères quelconque. Si l'on spécifie la valeur `@insee_reference` ou `@name_reference` pour ce champ, les valeurs des champs `col_insee` (ou `col_name`) seront assemblées avec les valeurs des champs `col_reference` pour former la valeur du tag.
 
+_Exemple:_<br>
+```
+col_filter         = ''                     # Colonne pour filtrer les données
+col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
+col_name           = ''                     # Colonne qui contient le nom de l'agglomération
+col_reference      = 'ID'                   # Colonne qui contient la référence du point lumineux
+col_latitude       = ''                     # Colonne qui contient la latitude
+col_longitude      = ''                     # Colonne qui contient la longitude
+col_x              = ''                     # Colonne qui contient la coordonnée X
+col_y              = ''                     # Colonne qui contient la coordonnée Y
+col_point          = ''                     # Colonne qui contient les coordonnées sous la forme POINT(x y e1 e2)
+col_height         = 'HAUTEUR_1'            # Colonne qui contient la hauteur du dispositif
+col_lamp           = 'TYPE_2'               # Colonne qui contient le type de la lampe
+col_power          = 'PUISSANCE'            # Colonne qui contient la puissance
+col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
+col_flux           = ''                     # Colonne qui contient le flux lumineux en lumens
+col_ulr            = ''                     # Colonne qui contient le ULR
+col_ctemp          = ''                     # Colonne qui contient la température de couleur
+col_streetlight    = ''                     # Colonne qui contient le type du luminaire
+col_comment        = ''                     # Colonne qui contient un commentaire
+col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
+```
