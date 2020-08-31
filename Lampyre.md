@@ -11,7 +11,7 @@ Le processus de traitement Lampyre doit est paramétré afin de décrire le form
 Le script Lampyre doit être exécuté dans un environnement Python 3.7 ou supérieur. Les librairies suivantes sont nécessaires à sa bonne exécution:
 - Numpy
 - Pandas
-- GeoPandas
+- GeoPandas (version 0.6.0)
 - Fiona
 - Shapely
 - PyProj
