@@ -72,7 +72,7 @@ Paramètre | Type | Statut | Description
 `col_flux` | string | Optionnel | **Spécification du nom de la colonne qui contient le flux lumineux en lumens.**<br>Le flux doit être exprimé en lumens et la valeur du champ peut contenir le string `lm` ou `LM`.
 `col_ulr` | string | Optionnel | **Spécification du nom de la colonne qui contient le ULR.**<br>La valeur du champ doit être un entier ou un réel et l'ULR doit être exprimé entre 0 et 100.
 `default_ulr` | integer | Obligatoire | **Indication qu'il faut utiliser des valeurs par défaut des ULR par type de lampe.**<br>Si ce paramètre est mis à `1`, Lampyre va utiliser des valeurs d'ULR spécifiques pour les différents types de lampe rencontrés durant le traitement. Ces valeurs dont définies à l'aide du paramètre `ulr_values` (voir ci-dessous). Par défaut, ce paramètre doit prendre la valeur `0`.
-`ulr_values` | list | Optionnel | **Spécification des valeurs d'ULR pour les 11 types de lampe.**<br>Il est possible d'affecter des valeurs d'ULR spécifiques pour les 11 types de lampe standards connus par Lampyre (Inconnu, SBP, SHP, INC, HAL, VM, IM, TF, FC, IND, LED). Ces valeurs sont fournies sous forme d'une liste de 11 entiers. Pour que ces valeurs soient utilisées par Lampyre, il faut que le paramètre `default_ulr` soit positionné à `1`.<br><br>>_Exemple:_<br>```ulr_values = [14, 14, 14, 20, 50, 30, 30, 35, 30, 14, 5]```
+`ulr_values` | list | Optionnel | **Spécification des valeurs d'ULR pour les 11 types de lampe.**<br>Il est possible d'affecter des valeurs d'ULR spécifiques pour les 11 types de lampe standards connus par Lampyre (Inconnu, SBP, SHP, INC, HAL, VM, IM, TF, FC, IND, LED). Ces valeurs sont fournies sous forme d'une liste de 11 entiers. Pour que ces valeurs soient utilisées par Lampyre, il faut que le paramètre `default_ulr` soit positionné à `1`.<br><br>_Exemple:_<br>```ulr_values = [14, 14, 14, 20, 50, 30, 30, 35, 30, 14, 5]```
 `col_ctemp` | string | Optionnel | **Spécification du nom de la colonne qui contient la température de couleur.**<br>La température de couleur soit être exprimée en Kelvins et la valeur du champ doit être un entier ou un réel.
 `col_streetlight` | string | Optionnel | **Spécification du nom de la colonne qui contient le type du luminaire.**<br>La valeur du champ peut être une chaîne de caractères quelconque.
 `col_comment` | string | Optionnel | **Spécification du nom de la colonne qui contient un commentaire.**<br>La valeur du champ peut être une chaîne de caractères quelconque.
@@ -100,3 +100,13 @@ col_streetlight    = ''                     # Colonne qui contient le type du lu
 col_comment        = ''                     # Colonne qui contient un commentaire
 col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
 ```
+
+## Shapefiles pour la détermination des communes
+
+Plutôt que d'obtenir les codes INSEE et les noms de communes auxquels appartiennent les point lumineux dans les données d'entrée elle-mêmes, il est possible d'obtenir ces informations dans des shapefiles qui contiennent les contours des communes. Chaque point lumineux sera alors positionné par rapport à ces contours et le code INSEE ainsi que le nom de la commune seront alors utilisés.
+
+Paramètre | Type | Statut | Description
+----------|------|--------|------------
+`shp_town_limits` | string | Optionnel | **Spécification du shapefile qui contient les contours des communes.**<br>Si ce paramètre n'est pas une chaîne vide, on considère qu'il convient d'obtenir systématiquement les noms de communes depuis le shapefile spécifié. Les paramètres `shp_town_name` et `shp_town_insee` doivent aussi être définis (voir ci-dessous).
+`shp_town_name` | string | Optionnel | **Nom de l'attribut qui contient l'information de nom des communes.**<br>Ce paramètre permet d'indiquer quel est l'attribut qui contient le nom des communes dans le shapefile spécifié au travers du paramètre `shp_town_limits`.
+`shp_town_insee` | string | Optionnel | **Nom de l'attribut qui contient l'information de code INSEE.**<br>Ce paramètre permet d'indiquer quel est l'attribut qui contient les codes INSEE dans le shapefile spécifié au travers du paramètre `shp_town_limits`.
