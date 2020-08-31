@@ -35,6 +35,7 @@ Paramètre | Type | Statut | Description
 `input_names` | list | Optionnel | **Noms et codes INSEE des communes correspondant aux fichiers d'entrée.**<br>Ce paramètre permet d'indiquer quels sont les noms des communes, ainsi que leurs codes INSEE, correspondant à chacun des fichiers d'entrée spécifiés dans le paramètre `input_files`. Il s'agit d'un paramètre optionnel puisque les fichiers d'entrée ne se rapportent pas nécessairement à une seule commune et qu'il existe d'autres méthodes pour identifier les communes auxquelles sont attachés les points lumineux. Chaque élément de la liste est constitué par une sous-liste avec deux éléments, le premier étant une chaîne de caractères avec le nom de la commune et le second étant une chaîne de caractères avec le code INSEE.<br><br>_Exemple:_<br>```input_names = [['Bouc-Bel-Air', '13015'], ['Pélissanne', '13069'], ['Saint-Martin-de-Crau', '13097']]```
 `ignore_towns_name` | string list | Optionnel | **Liste des communes (identifiées à l'aide de leur nom) à ignorer durant le traitement des données.**<br>Il peut être utile d'ignorer les points lumineux de certaines communes dans le processus de traitement, et ce paramètre permet de spécifier ces communes à l'aide de leur nom. Si ce paramètre n'est pas utilisé, une liste vide `[]` doit être spécifiée.<br><br>_Exemple:_<br>```ignore_towns_name = [ 'Collat', "Saint-Ferréol-d'Auroure" ]```
 `ignore_towns_insee` | string list | Optionnel | **Liste des communes (identifiées à l'aide de leur code INSEE) à ignorer durant le traitement des données.**<br>Il peut être utile d'ignorer les points lumineux de certaines communes dans le processus de traitement, et ce paramètre permet de spécifier ces communes à l'aide de leur code INSEE (qui est une chaîne de caractères et pas un entier). Si ce paramètre n'est pas utilisé, une liste vide `[]` doit être spécifiée.<br><br>_Exemple:_<br>```ignore_towns_insee = ['87202', '87143', '87118']```
+`dic_loc_fixes` | list | Optionnel | **Dictionnaire pour associer des points en latitude / longitude à des communes.**<br>Dans certains cas, il est nécessaire de localiser certains points (nom et INSEE).
 
 ## Paramètres sur le format d'entrée et le système de projection
 
@@ -131,11 +132,12 @@ Paramètre | Type | Statut | Description
 
 _Exemple:_<br>
 ```
-dic_lamps_full    = {
-                    'Fluocompact': 'FC',
-                    'Cosmopolis': 'IM',
-                    'Mixte': 'Inconnu',
-                    'Tube fluo': 'TF',
-                    'Incandescence': 'INC'
-                    }
+dic_lamps_full = {
+   'Fluocompact': 'FC',
+   'Cosmopolis': 'IM',
+   'Mixte': 'Inconnu',
+   'Tube fluo': 'TF',
+   'Incandescence': 'INC'
+}
 ```
+
