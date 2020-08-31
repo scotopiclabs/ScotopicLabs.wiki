@@ -1,6 +1,6 @@
 Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé.
 
-> Version Lampyre: 
+> Cette documentation est celle de la version 1.1 de Lampyre (2020-08-31)
 
 # Principe
 
