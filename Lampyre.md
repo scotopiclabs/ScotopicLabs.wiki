@@ -1,4 +1,4 @@
-Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé.
+Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé (utilisable en particulier par Otus, le logiciel de simulation de la pollution lumineuse de DarkSkyLab).
 
 > Cette documentation est celle de la version 1.1 de Lampyre (2020-08-31)
 
@@ -156,6 +156,26 @@ dic_lamps_full = {
    'Incandescence': 'INC'
 }
 ```
+
+# Format de sortie
+
+Le format de sortie de Lampyre est un format textuel avec la tabulation comme séparateur. Les colonnes suivantes sont produites dans les fichiers de sortie:
+- `INSEE Code` Code INSEE de la commune à laquelle appartient le point lumineux (string)
+- `Name` Nom de la commune à laquelle appartient le point lumineux (string)
+- `Reference` Référence unique pour le point lumineux (string)
+- `Latitude` Latitude du point lumineux en degrés avec le `.` comme séparateur décimal (float)
+- `Longitude` Longitude (positive à l'Est) du point lumineux en degrés avec le `.` comme séparateur décimal (float)
+- `Power` Puissance du point lumineux en watts (integer)
+- `Flux`Flux du point lumineux en lumens (integer)
+- `Streetlight Type` Type du dispositif du point lumineux (string)
+- `Lamp Type` Type de lampe associé au point lumineux (string)
+- `ULR` ULR du point lumineux entre 0 et 100 (integer)
+- `Color Temperature` Température de couleur du point lumineux en Kelvin (integer)
+- `Albedo` Albédo du point lumineux en entre 0 et 100 (integer)
+- `Height` Hauteur du point lumineux en mètres (float)
+- `Tag` Tag associé au point lumineux (string)
+- `Comment` Commentaire associé au point lumineux (string)
+
 # Exemple complet
 
 L'exemple suivante peut être utilisé comme base de départ pour un nouveau jeu de paramètres.
