@@ -129,3 +129,13 @@ Paramètre | Type | Statut | Description
 `dic_lamps_full` | dictionary | Optionnel | **Dictionnaire des types de lampe avec une recherche compète sur le nom.**<br>Ce dictionnaire permet de réaliser un renommage des types de lampe en faisant une recherche sur le nom complet.
 `dic_lamps_part` | dictionary | Optionnel | **Dictionnaire des types de lampe avec une recherche partielle sur le nom.**<br>Ce dictionnaire permet de réaliser un renommage des types de lampe en faisant une recherche partielle sur le nom.
 
+_Exemple:_<br>
+```
+dic_lamps_full    = {
+                    'Fluocompact': 'FC',
+                    'Cosmopolis': 'IM',
+                    'Mixte': 'Inconnu',
+                    'Tube fluo': 'TF',
+                    'Incandescence': 'INC'
+                    }
+```
