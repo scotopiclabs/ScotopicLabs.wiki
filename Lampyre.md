@@ -117,3 +117,15 @@ shp_town_limits   = 'D:/data/Communes/Communes 2019 Rhône.shp'
 shp_town_name     = 'nom'                   # Colonne qui contient les noms des communes
 shp_town_insee    = 'insee'                 # Colonne qui contient les codes INSEE des communes
 ```
+
+## Dictionnaire des types de lampe
+
+Il est recommandé de ramener tous les types de lampe à 11 types fondamentaux: `Inconnu`, `SBP` (sodium basse pression), `SHP` (sodium haute pression), `INC` (incandescence), `HAL` (halogène), `VM`(vapeurs de mercure), `IM` (iodures métalliques ou halogénures métalliques), `TF` (tube fluorescent), `FC` (fluocompacte), `IND` (induction), et `LED` (LED).
+
+Pour cela, il convient de remplir un dictionnaire qui transformera les types de lampe trouvés dans les fichiers de données en entrée et les ramènera à un des 11 types fondamentaux.
+
+Paramètre | Type | Statut | Description
+----------|------|--------|------------
+`dic_lamps_full` | dictionary | Optionnel | **Dictionnaire des types de lampe avec une recherche compète sur le nom.**<br>Ce dictionnaire permet de réaliser un renommage des types de lampe en faisant une recherche sur le nom complet.
+`dic_lamps_part` | dictionary | Optionnel | **Dictionnaire des types de lampe avec une recherche partielle sur le nom.**<br>Ce dictionnaire permet de réaliser un renommage des types de lampe en faisant une recherche partielle sur le nom.
+
