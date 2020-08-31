@@ -110,3 +110,10 @@ Paramètre | Type | Statut | Description
 `shp_town_limits` | string | Optionnel | **Spécification du shapefile qui contient les contours des communes.**<br>Si ce paramètre n'est pas une chaîne vide, on considère qu'il convient d'obtenir systématiquement les noms de communes depuis le shapefile spécifié. Les paramètres `shp_town_name` et `shp_town_insee` doivent aussi être définis (voir ci-dessous).
 `shp_town_name` | string | Optionnel | **Nom de l'attribut qui contient l'information de nom des communes.**<br>Ce paramètre permet d'indiquer quel est l'attribut qui contient le nom des communes dans le shapefile spécifié au travers du paramètre `shp_town_limits`.
 `shp_town_insee` | string | Optionnel | **Nom de l'attribut qui contient l'information de code INSEE.**<br>Ce paramètre permet d'indiquer quel est l'attribut qui contient les codes INSEE dans le shapefile spécifié au travers du paramètre `shp_town_limits`.
+
+_Exemple:_<br>
+```
+shp_town_limits   = 'D:/data/Communes/Communes 2019 Rhône.shp'
+shp_town_name     = 'nom'                   # Colonne qui contient les noms des communes
+shp_town_insee    = 'insee'                 # Colonne qui contient les codes INSEE des communes
+```
