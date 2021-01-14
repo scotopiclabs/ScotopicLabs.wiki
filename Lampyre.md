@@ -83,8 +83,11 @@ Paramètre | Type | Statut | Description
 `col_lamp` | string /&nbsp;list | Optionnel | **Spécification du nom de la colonne qui contient le type de la lampe.**<br>Il est possible de spécifier plusieurs noms de colonne à l'aide d'une liste dans le cas où l'on traite dans un même fichier de paramètres plusieurs fichiers d'entrée avec des noms de colonne différents. Il est conseillé de toujours se ramener à un des 11 types fondamentaux de lampes à l'aide des dictionnaires sur les types de lampe (voir plus bas). Les 11 types fondamentaux sont les suivants: `Inconnu`, `SBP` (sodium basse pression), `SHP` (sodium haute pression), `INC` (incandescence), `HAL` (halogène), `VM` (vapeurs de mercure), `IM` (iodures métalliques ou halogénures métalliques), `TF` (tube fluorescent), `FC` (fluocompacte), `IND` (induction), et `LED` (LED). Si la valeur du champ contient le caractère `/`, on utilise la première valeur trouvée dans la déclaration multiple. Si la champ `parse_lamp` est positionné à `1`, les valeurs du champ `col_lamp` seront interprétés pour extraire à la fois le type de la lampe et la puissance (voir ci-dessous).
 `parse_lamp` | integer | Obligatoire | **Indication que la définition de la lampe intègre aussi l'information de puissance**<br>Dans certains fichiers de données, un même champ intègre à la fois l'information sur le type de lampe et la puissance de la lampe. Si l'on positionne ce paramètre `parse_lamp` à `1`, Lampyre va chercher à extraire du champ `col_lamp` ces deux informations en faisant l'hypothèse qu'elles sont séparées par un caractère espace. Par défaut, le paramètre `parse_lamp` doit être positionné à `0`.
 `list_ignore_lamp` | list | Optionnel | **Filtre de données basé sur le type de lampe.**<br>Le paramètre `list_ignore_lamp` permet de spécifier les points lumineux à éliminer des données en fonction des valeurs que peut prendre le champ qui fournit le type de lampe. On peut par exemple éliminer tous les points lumineux qui ont le type de lampe `mobilier urbain`.<br><br>_Exemple:_<br>```list_ignore_lamp = ['abribus', 'colonne publicitaire', 'cabine telephonique', 'mupi', 'mupi senior', 'ris']```
+`ignore_empty_lamp` | integer | Obligatoire | **Indication que les enregistrements qui n'ont pas de type de lampe défini sont ignorés**<br>Si ce paramètre est mis à 1, cela indique que lors de la lecture des données les points lumineux avec un type de lampe non défini sont ignorés.
 `col_power` | string /&nbsp;list | Optionnel | **Spécification du nom de la colonne qui contient la puissance.**<br>Il est possible de spécifier plusieurs noms de colonne à l'aide d'une liste dans le cas où l'on traite dans un même fichier de paramètres plusieurs fichiers d'entrée avec des noms de colonne différents. Lampyre accepte des valeurs pour ce champ avec des formats variés: caractère `w` (pour Watt, en minuscule ou majuscule), présence d'espaces, présence de caractères `+` et `x` qui spécifient une addition ou une multiplication de valeurs de puissances en cas de lampes multiples, présence du caractère `/` qui indique que plusieurs valeurs de puissance sont présence et qu'il faut donc les additionner.
 `col_power_alt` | string | Optionnel | **Spécification du nom de la colonne qui contient la puissance**<br>Ce paramètre permet de spécifier une seconde colonne de puissance au cas où la première contient une valeur nulle. On attend pour cette colonne une valeur réelle avec le `.` comme séparateur décimal.
+`ignore_empty_power` | integer | Obligatoire | **Indication que les enregistrements qui n'ont pas de puissance définie sont ignorés**<br>Si ce paramètre est mis à 1, cela indique que lors de la lecture des données les points lumineux avec une puissance non définie sont ignorés.
+`power_zero_undef` | integer | Obligatoire | **Indication que les puissances nulles sont non définies**<br>Si ce paramètre est mis à 1, cela indique que lors de la lecture des données, une puissance à 0 signifie que la puissance n'est pas définie. Si ce paramètre vaut 0, une puissance à 0 signifie que le point lumineux n'est pas alimenté.
 `col_flux` | string | Optionnel | **Spécification du nom de la colonne qui contient le flux lumineux en lumens.**<br>Le flux doit être exprimé en lumens et la valeur du champ peut contenir le string `lm` ou `LM`.
 `col_ulr` | string | Optionnel | **Spécification du nom de la colonne qui contient le ULR.**<br>La valeur du champ doit être un entier ou un réel et l'ULR doit être exprimé entre 0 et 100. Les ULR sous la forme '0%' et '< 1%' sont aussi interprétés correctement.
 `ulr_factor` | float | Obligatoire | **Facteur multiplicatif à appliquer aux ULR**<br>Si ce paramètre est différent de 1, il sera utilisé comme facteur multiplicatif appliqué aux valeurs d'ULR obtenues à partir de la colonne `col_ulr` de manière à obtenir un ULR entre 0 et 100.
@@ -194,6 +197,9 @@ input_names = []                            # Noms des communes correspondant au
                                             # Liste de villes à ignorer dans l'importation
 ignore_towns_name = []
 ignore_towns_insee = []
+ignore_empty_lamp  = 0                      # Ignore les enregistrement qui n'ont pas de type de lampe défini
+ignore_empty_power = 0                      # Ignore les enregistrement qui n'ont pas de puissance définie
+power_zero_undef   = 0                      # Les puissances à zéro sont considérées comme non définies
 
 source_crs         = ''                     # EPSG source utilisé pour forcer un CRS
 output_file        = './marseille_8.txt'    # Nom du fichier de sortie si l'on ne veut pas utiliser les noms de fichier par défaut
@@ -225,8 +231,9 @@ col_comment        = ''                     # Colonne qui contient un commentair
 col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
 
 parse_lamp         = 0                      # Le champ du type de lampe contient des informations supplémentaires
+ulr_factor         = 100                    # Facteur multiplicatif à appliquer à la valeur d'ULR (on attend un ULR entre 0 et 100)
 default_ulr        = 1                      # Utilisation des valeurs par défaut des ULR par type de lampe
-                                             # Valeur d'ULR par défaut pour les 11 types de lampe
+                                            # Valeur d'ULR par défaut pour les 11 types de lampe
                                             # Inconnu, SBP, SHP, INC, HAL, VM, IM, TF, FC, IND, LED
 ulr_values         = [14, 14, 14, 20, 50, 30, 30, 35, 30, 14, 5]
 
@@ -245,9 +252,6 @@ shp_town_insee    = 'insee'                 # Colonne qui contient les codes INS
 
                                             # Dictionnaire pour détecter les types de lampes. On fait une recherche sur le nom complet
                                             # Lors de la comparaison, tout est converti en minuscule et sans accent.
-# Changements le 2020-08-24:
-# - MIXTE: Inconnu devient VM
-# - LAMPE COMPATIBLE HP BF: Inconnu devient VM
 dic_lamps_full    = {
                         'IODURE METALLIQUE': 'IM',
                         'SOHP TUBULAIRE': 'SHP',
