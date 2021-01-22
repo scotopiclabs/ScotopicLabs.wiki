@@ -218,6 +218,11 @@ input_ignore_lines = 0                      # Nombre de lignes à ignorer en tê
 separator          = ';'                    # Séparateur (utilisé uniquement pour les fichiers CSV)
 filter_remove      = []                     # Valeurs du filtre
 
+dic_col_rename     = {                      # Dictionnaire pour renommer les colones
+                        '.* Ba_3': 'lampyre_type_lampe',
+                        '.* Ba_4': 'lampyre_puissance',
+                        '.* Ba_5': 'lampyre_ctemp'
+                     }
 col_filter         = ''                     # Colonne pour filtrer les données
 col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
 col_name           = ''                     # Colonne qui contient le nom de l'agglomération
@@ -228,17 +233,18 @@ col_x              = ''                     # Colonne qui contient la coordonné
 col_y              = ''                     # Colonne qui contient la coordonnée Y
 col_point          = ''                     # Colonne qui contient les coordonnées sous la forme POINT(x y e1 e2)
 col_height         = 'HAUTEUR'              # Colonne qui contient la hauteur du dispositif
-col_lamp           = 'LAMPE'                # Colonne qui contient le type de la lampe
-col_power          = 'PUISSANCE'            # Colonne qui contient la puissance
-col_power_alt        = ''                   # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
+col_lamp           = 'lampyre_type_lampe'   # Colonne qui contient le type de la lampe
+col_power          = 'lampyre_puissance'    # Colonne qui contient la puissance
+col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
 col_flux           = ''                     # Colonne qui contient le flux lumineux en lumens
 col_ulr            = ''                     # Colonne qui contient le ULR
-col_ctemp          = ''                     # Colonne qui contient la température de couleur
+col_ctemp          = 'lampyre_ctemp'        # Colonne qui contient la température de couleur
 col_streetlight    = ''                     # Colonne qui contient le type du luminaire
 col_comment        = ''                     # Colonne qui contient un commentaire
 col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
 
 parse_lamp         = 0                      # Le champ du type de lampe contient des informations supplémentaires
+parse_ctemp        = 1                      # Parsing de la température de couleur
 ulr_factor         = 100                    # Facteur multiplicatif à appliquer à la valeur d'ULR (on attend un ULR entre 0 et 100)
 default_ulr        = 1                      # Utilisation des valeurs par défaut des ULR par type de lampe
                                             # Valeur d'ULR par défaut pour les 11 types de lampe
