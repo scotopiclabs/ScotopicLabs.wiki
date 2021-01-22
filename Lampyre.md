@@ -1,6 +1,6 @@
 Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé (utilisable en particulier par Otus, le logiciel de simulation de la pollution lumineuse de DarkSkyLab).
 
-> Cette documentation se rapporte à la version **1.4** de Lampyre (2021-01-14)
+> Cette documentation se rapporte à la version **1.5** de Lampyre (2021-01-22)
 
 # Principe
 
@@ -63,6 +63,7 @@ Paramètre | Type | Statut | Description
 
 Paramètre | Type | Statut | Description
 ----------|------|--------|------------
+`dic_col_rename` | dictionary | Optionnel | **Renommage de noms de colonnes.**<br> Ce dictionnaire permet de renommer des colonnes en utilisant des expressions régulières `regex` (voir [Regex](https://cheatography.com/davechild/cheat-sheets/regular-expressions/)). Cette fonctionnalité permet d'utiliser un même template pour plusieurs fichiers de données de structure similaire mais avec des noms de colonne différents.
 `col_filter` | string | Optionnel | **Spécification du nom de la colonne pour filtrer les données.**<br> Ce paramètre doit être utilisé conjointement avec la liste `filter_remove` qui permet d'indiquer les valeurs provoquant l'élimination des enregistrements.
 `col_insee` | string | Optionnel | **Spécification du nom de la colonne qui contient le code INSEE de la commune.**<br>D'autres méthodes existent poutr déterminer le code INSEE si cette information n'est pas disponible dans les fichiers de données.
 `force_insee` | string | Optionnel | **Code INSEE à forcer pour tous les enregistrements des fichiers d'entrée.**<br>Il est possible de forcer un seul code INSEE pour tous les points lumineux à l'aide de ce paramètre.
@@ -101,6 +102,11 @@ Paramètre | Type | Statut | Description
 
 _Exemple:_<br>
 ```
+dic_col_rename     = {                      # Dictionnaire pour renommer les colones
+                        '.* Ba_3': 'lampyre_type_lampe',
+                        '.* Ba_4': 'lampyre_puissance',
+                        '.* Ba_5': 'lampyre_ctemp'
+                     }
 col_filter         = ''                     # Colonne pour filtrer les données
 col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
 col_name           = ''                     # Colonne qui contient le nom de l'agglomération
