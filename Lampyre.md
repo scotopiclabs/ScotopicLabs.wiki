@@ -95,6 +95,7 @@ Paramètre | Type | Statut | Description
 `default_ulr` | integer | Obligatoire | **Indication qu'il faut utiliser des valeurs par défaut des ULR par type de lampe.**<br>Si ce paramètre est mis à `1`, Lampyre va utiliser des valeurs d'ULR spécifiques pour les différents types de lampe rencontrés durant le traitement. Ces valeurs dont définies à l'aide du paramètre `ulr_values` (voir ci-dessous). Par défaut, ce paramètre doit prendre la valeur `0`.
 `ulr_values` | list | Optionnel | **Spécification des valeurs d'ULR pour les 11 types de lampe.**<br>Il est possible d'affecter des valeurs d'ULR spécifiques pour les 11 types de lampe standards connus par Lampyre (Inconnu, SBP, SHP, INC, HAL, VM, IM, TF, FC, IND, LED). Ces valeurs sont fournies sous forme d'une liste de 11 entiers. Pour que ces valeurs soient utilisées par Lampyre, il faut que le paramètre `default_ulr` soit positionné à `1`.<br><br>_Exemple:_<br>```ulr_values = [14, 14, 14, 20, 50, 30, 30, 35, 30, 14, 5]```
 `col_ctemp` | string | Optionnel | **Spécification du nom de la colonne qui contient la température de couleur.**<br>La température de couleur soit être exprimée en Kelvins et la valeur du champ doit être un entier ou un réel. La valeur numérique peut être suivie du symbole `K` ou du symbole `°`.
+`parse_ctemp` | integer | Obligatoire | **Indication que la définition de la température de couleur est intégré au sein d'un champ complexe**<br>Dans certains fichiers de données, un même champ peut intègrer plusieurs informations. Si l'on positionne ce paramètre `parse_ctemp` à `1`, Lampyre va chercher à extraire du champ `col_ctemp` la température de couleur sous la forme '<nnn>K' ou bien '<nnn> K' (avec le symbole Kelvin en minuscules ou majuscules). Par défaut, le paramètre `parse_ctemp` doit être positionné à `0`.
 `col_streetlight` | string | Optionnel | **Spécification du nom de la colonne qui contient le type du luminaire.**<br>La valeur du champ peut être une chaîne de caractères quelconque.
 `list_ignore_streetlight` | list | Optionnel | **Filtre de données basé sur le type de dispositif.**<br>Le paramètre `list_ignore_streetlight` permet de spécifier les points lumineux à éliminer des données en fonction des valeurs que peut prendre le champ qui fournit le type de dispositif. On peut par exemple éliminer tous les points lumineux qui ont le type de dispositif `luminaire souterrain`.<br><br>_Exemple:_<br>```list_ignore_streetlight = ['luminaire souterrain']```
 `col_comment` | string | Optionnel | **Spécification du nom de la colonne qui contient un commentaire.**<br>La valeur du champ peut être une chaîne de caractères quelconque.
@@ -102,7 +103,7 @@ Paramètre | Type | Statut | Description
 
 _Exemple:_<br>
 ```
-dic_col_rename     = {                      # Dictionnaire pour renommer les colones
+dic_col_rename     = {                      # Dictionnaire pour renommer les colonnes
                         '.* Ba_3': 'lampyre_type_lampe',
                         '.* Ba_4': 'lampyre_puissance',
                         '.* Ba_5': 'lampyre_ctemp'
@@ -116,13 +117,14 @@ col_longitude      = ''                     # Colonne qui contient la longitude
 col_x              = ''                     # Colonne qui contient la coordonnée X
 col_y              = ''                     # Colonne qui contient la coordonnée Y
 col_point          = ''                     # Colonne qui contient les coordonnées sous la forme POINT(x y e1 e2)
-col_height         = 'HAUTEUR_1'            # Colonne qui contient la hauteur du dispositif
-col_lamp           = 'TYPE_2'               # Colonne qui contient le type de la lampe
-col_power          = 'PUISSANCE'            # Colonne qui contient la puissance
+col_height         = 'HAUTEUR'              # Colonne qui contient la hauteur du dispositif
+col_lamp           = 'lampyre_type_lampe'   # Colonne qui contient le type de la lampe
+col_power          = 'lampyre_puissance'    # Colonne qui contient la puissance
 col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
 col_flux           = ''                     # Colonne qui contient le flux lumineux en lumens
 col_ulr            = ''                     # Colonne qui contient le ULR
-col_ctemp          = ''                     # Colonne qui contient la température de couleur
+col_ctemp          = 'lampyre_ctemp'        # Colonne qui contient la température de couleur
+parse_ctemp        = 1                      # Parsing de la température de couleur
 col_streetlight    = ''                     # Colonne qui contient le type du luminaire
 col_comment        = ''                     # Colonne qui contient un commentaire
 col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
