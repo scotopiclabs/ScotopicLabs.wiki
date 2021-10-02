@@ -184,10 +184,10 @@ Le format de sortie de Lampyre est un format textuel avec la tabulation comme s�
 - `Flux` Flux du point lumineux en lumens (integer)
 - `Streetlight Type` Type du dispositif du point lumineux (string)
 - `Lamp Type` Type de lampe associé au point lumineux (string)
-- `ULR` ULR du point lumineux entre **0 et 1** (float)
+- `ULR` ULR du point lumineux entre **0 et 1** avec le `.` comme séparateur décimal (float)
 - `Color Temperature` Température de couleur du point lumineux en Kelvins (integer)
-- `Albedo` Albédo du point lumineux entre **0 et 1** (float)
-- `Height` Hauteur du point lumineux en mètres (float)
+- `Albedo` Albédo du point lumineux entre **0 et 1** avec le `.` comme séparateur décimal (float)
+- `Height` Hauteur du point lumineux en mètres avec le `.` comme séparateur décimal (float)
 - `Tag` Tag associé au point lumineux (string)
 - `Comment` Commentaire associé au point lumineux (string)
 
