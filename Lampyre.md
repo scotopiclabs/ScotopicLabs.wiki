@@ -9,13 +9,13 @@ Le processus de traitement Lampyre doit est paramétré afin de décrire le form
 # Pré-requis
 
 Le script Lampyre doit être exécuté dans un environnement Python 3.7 ou supérieur. Les librairies suivantes sont nécessaires à sa bonne exécution:
-- _numpy_ (manipulation de matrices)
-- chardet
-- Pandas
-- GeoPandas
-- Fiona
-- Shapely
-- PyProj
+- _Numpy_ (manipulation de matrices)
+- _Chardet_ (détection d'encodage de fichiers)
+- _pandas_ (manipulation et analyse de données)
+- _GeoPandas_ (manipulation de données géospatiales)
+- _Fiona_ (lecture et écriture de données SIG)
+- _Shapely_ (manipulation de données géométriques planaires)
+- _pyproj_ (projections cartographiques et transformation de coordonnées)
 
 # Syntaxe de lancement
 
