@@ -1,6 +1,6 @@
 Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé (utilisable en particulier par Otus, le logiciel de simulation de la pollution lumineuse de DarkSkyLab).
 
-> Cette documentation se rapporte à la version **1.5** de Lampyre (2021-01-22)
+> Cette documentation se rapporte à la version **1.5** de Lampyre (2021-10-02)
 
 # Principe
 
@@ -9,9 +9,10 @@ Le processus de traitement Lampyre doit est paramétré afin de décrire le form
 # Pré-requis
 
 Le script Lampyre doit être exécuté dans un environnement Python 3.7 ou supérieur. Les librairies suivantes sont nécessaires à sa bonne exécution:
-- Numpy
+- _numpy_ (manipulation de matrices)
+- chardet
 - Pandas
-- GeoPandas (version 0.6.0)
+- GeoPandas
 - Fiona
 - Shapely
 - PyProj
