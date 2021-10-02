@@ -175,8 +175,8 @@ dic_lamps_full = {
 # Format de sortie
 
 Le format de sortie de Lampyre est un format textuel avec la tabulation comme séparateur. Les colonnes suivantes sont produites dans les fichiers de sortie:
-- `INSEE Code` Code INSEE de la commune à laquelle appartient le point lumineux (string)
-- `Name` Nom de la commune à laquelle appartient le point lumineux (string)
+- `Town Code` Code INSEE de la commune à laquelle appartient le point lumineux (string)
+- `Town Name` Nom de la commune à laquelle appartient le point lumineux (string)
 - `Reference` Référence unique pour le point lumineux (string)
 - `Latitude` Latitude du point lumineux en degrés avec le `.` comme séparateur décimal (float)
 - `Longitude` Longitude (positive à l'Est) du point lumineux en degrés avec le `.` comme séparateur décimal (float)
