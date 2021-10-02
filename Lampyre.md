@@ -241,6 +241,9 @@ col_filter         = ''                     # Colonne pour filtrer les données
 filter_remove      = []                     # Valeurs du filtre
 col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
 force_insee        = ''                     # Code INSEE à forcer
+                                            # Codes INSEE à changer
+dic_insee          = {
+                     }
 col_name           = ''                     # Colonne qui contient le nom de l'agglomération
 force_name         = ''                     # Nom d'agglomération à forcer
 capitalize_name    = 0                      # Mettre des majuscules aux noms de communes avec le reste en minuscule
@@ -261,10 +264,14 @@ col_height         = 'hauteur'              # Colonne qui contient la hauteur du
 dic_height         = {
                      }
 col_lamp           = 'type_ampoule'         # Colonne qui contient le type de la lampe
+strip_lamp         = 0                      # Suppression des chiffres, de _ et des espaces multiples dans le nom des lampes
 parse_lamp         = 0                      # Parsing éventuel du type de lampe
-                                            # Enregistrements qu'il faut ignorer selon le type de lampe (sans majuscule et sans accent)
-list_ignore_lamp   = []
+parse_lamp_ignore  = []                     # Supression des parties d'un champ de type de lampe
+list_ignore_lamp   = []                     # Enregistrements qu'il faut ignorer selon le type de lampe (sans majuscule et sans accent)
 ignore_empty_lamp  = 0                      # Ignore les enregistrement qui n'ont pas de type de lampe défini
+                                            # Dictionnaire pour modifier certains champs composites lampe / puissance
+dic_parse_lamp     = {
+                     }
 col_power          = 'puissance'            # Colonne qui contient la puissance
 col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
 ignore_empty_power = 0                      # Ignore les enregistrement qui n'ont pas de puissance définie
@@ -274,6 +281,9 @@ col_ulr            = 'ulor'                 # Colonne qui contient le ULR
 ulr_factor         = 1                      # Facteur multiplicatif à appliquer à la valeur d'ULR (on attend un ULR entre 0 et 100)
 default_ulr        = 0                      # Utilisation des valeurs par défaut des ULR par type de lampe
 ulr_values         = []                     # Valeur d'ULR par défaut pour les 11 types de lampe
+                                            # Dictionnaire pour modifier les champs de ULR
+dic_ulr            = {
+                     }
 col_ctemp          = 'Temperature de couleur' # Colonne qui contient la température de couleur
 parse_ctemp        = 0                      # Parsing éventuel de la température de couleur
 col_streetlight    = 'type_lampadaire'      # Colonne qui contient le type du luminaire
@@ -308,6 +318,5 @@ dic_lamps_full    = {
                                             # Lors de la comparaison, tout est converti en minuscule et sans accent.
 dic_lamps_part    = {
                     }
-
 
 ```
