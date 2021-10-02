@@ -198,118 +198,111 @@ L'exemple suivante peut être utilisé comme base de départ pour un nouveau jeu
 ```
 # -*- coding: utf8 -*-
 
-params_id          = "Marseille"            # Identification du jeu de paramètres
-input_dir = ''                              # Dossier contenant les données
-                                            # Tableau des fichiers à traiter
-input_files = [
-    "D:/data/Marseille/Marseille_corrigé.csv"
-]
-input_names = []                            # Noms des communes correspondant aux fichiers d'entrée
-                                            # Liste de villes à ignorer dans l'importation
-ignore_towns_name = []
-ignore_towns_insee = []
-ignore_empty_lamp  = 0                      # Ignore les enregistrement qui n'ont pas de type de lampe défini
-ignore_empty_power = 0                      # Ignore les enregistrement qui n'ont pas de puissance définie
-power_zero_undef   = 0                      # Les puissances à zéro sont considérées comme non définies
+# Définition des paramètres d'extraction
+#********************************************************************************
 
-source_crs         = ''                     # EPSG source utilisé pour forcer un CRS
-output_file        = './marseille_8.txt'    # Nom du fichier de sortie si l'on ne veut pas utiliser les noms de fichier par défaut
+#------------------------------------------ Entrées sorties
+params_id          = "Démo"                 # Identification du jeu de paramètres
+input_dir          = ''                     # Dossier contenant les données
+                                            # Liste des fichiers à traiter
+input_files        = [
+                       './demo/points lumineux PNRCQ 2020.gpkg'
+                     ]
+output_file        = './demo/demo.txt'      # Nom du fichier de sortie si l'on ne veut pas utiliser les noms de fichier par défaut
 town_file          = ''                     # Nom du fichier qui contiendra la liste des communes en format d'import Otus N° 4 (uniquement pour les shapefiles)
 
-input_format       = 'CSV'                  # Format
-input_ignore_lines = 0                      # Nombre de lignes à ignorer en tête du fichier
-separator          = ';'                    # Séparateur (utilisé uniquement pour les fichiers CSV)
-filter_remove      = []                     # Valeurs du filtre
-
-dic_col_rename     = {                      # Dictionnaire pour renommer les colones
-                        '.* Ba_3': 'lampyre_type_lampe',
-                        '.* Ba_4': 'lampyre_puissance',
-                        '.* Ba_5': 'lampyre_ctemp'
+#------------------------------------------ Communes
+input_names        = []                     # Noms des communes correspondant aux fichiers d'entrée
+ignore_towns_name  = []                     # Liste de villes à ignorer dans l'importation
+ignore_towns_insee = []                     # Liste de villes à ignorer dans l'importation
+                                            # Dictionnaire pour associer des points en latitude / longitude à des agglomérations (nom et INSEE)
+dic_loc_fixes      = {
                      }
-col_filter         = ''                     # Colonne pour filtrer les données
-col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
-col_name           = ''                     # Colonne qui contient le nom de l'agglomération
-col_reference      = 'CODE_FOYER'           # Colonne qui contient la référence du point lumineux
-col_latitude       = 'LATITUDE'             # Colonne qui contient la latitude
-col_longitude      = 'LONGITUDE'            # Colonne qui contient la longitude
-col_x              = ''                     # Colonne qui contient la coordonnée X
-col_y              = ''                     # Colonne qui contient la coordonnée Y
-col_point          = ''                     # Colonne qui contient les coordonnées sous la forme POINT(x y e1 e2)
-col_height         = 'HAUTEUR'              # Colonne qui contient la hauteur du dispositif
-col_lamp           = 'lampyre_type_lampe'   # Colonne qui contient le type de la lampe
-col_power          = 'lampyre_puissance'    # Colonne qui contient la puissance
-col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
-col_flux           = ''                     # Colonne qui contient le flux lumineux en lumens
-col_ulr            = ''                     # Colonne qui contient le ULR
-col_ctemp          = 'lampyre_ctemp'        # Colonne qui contient la température de couleur
-col_streetlight    = ''                     # Colonne qui contient le type du luminaire
-col_comment        = ''                     # Colonne qui contient un commentaire
-col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
-
-parse_lamp         = 0                      # Le champ du type de lampe contient des informations supplémentaires
-parse_ctemp        = 1                      # Parsing de la température de couleur
-ulr_factor         = 100                    # Facteur multiplicatif à appliquer à la valeur d'ULR (on attend un ULR entre 0 et 100)
-default_ulr        = 1                      # Utilisation des valeurs par défaut des ULR par type de lampe
-                                            # Valeur d'ULR par défaut pour les 11 types de lampe
-                                            # Inconnu, SBP, SHP, INC, HAL, VM, IM, TF, FC, IND, LED
-ulr_values         = [14, 14, 14, 20, 50, 30, 30, 35, 30, 14, 5]
-
-force_insee        = '13055'                # Code INSEE à forcer
-
-force_name         = 'Marseille'            # Nom d'agglomération à forcer
-capitalize_name    = 1                      # Mettre des majuscules aux noms de communes avec le reste en minuscule
-translate_name     = 1                      # Changer le nom s'il est dans un dictionnaire
-dic_names          = {                      # Dictionnaire pour changer les noms de communes
-                     }
-
                                             # Shapefile qui contient les limites de communes dans lesquelles chercher
-shp_town_limits   = ''
+shp_town_limits   = './demo/Communes 2019.shp'
 shp_town_name     = 'nom'                   # Colonne qui contient les noms des communes
 shp_town_insee    = 'insee'                 # Colonne qui contient les codes INSEE des communes
 
+#------------------------------------------ Format d'entrée et le système de projection
+input_format       = 'GPKG'                 # Format
+input_ignore_lines = 0                      # Nombre de lignes à ignorer en tête du fichier
+source_crs         = 'epsg:2154'            # EPSG source utilisé pour forcer un CRS
+separator          = ''                     # Séparateur (utilisé uniquement pour les fichiers CSV)
+
+#------------------------------------------ Définition des colonnes
+dic_col_rename     = {                      # Dictionnaire pour changer les noms des colonnes
+                     }
+col_filter         = ''                     # Colonne pour filtrer les données
+filter_remove      = []                     # Valeurs du filtre
+col_insee          = ''                     # Colonne qui contient le code INSEE de la commune
+force_insee        = ''                     # Code INSEE à forcer
+col_name           = ''                     # Colonne qui contient le nom de l'agglomération
+force_name         = ''                     # Nom d'agglomération à forcer
+capitalize_name    = 0                      # Mettre des majuscules aux noms de communes avec le reste en minuscule
+translate_name     = 0                      # Changer le nom s'il est dans un dictionnaire
+dic_names          = {                      # Dictionnaire pour changer les noms de communes
+                     }
+col_reference      = ''                     # Colonne qui contient la référence du point lumineux
+                                            # Enregistrements qu'il faut ignorer selon l'identifiant (sans majuscule et sans accent)
+list_ignore_ref    = [
+                     ]
+col_latitude       = ''                     # Colonne qui contient la latitude
+col_longitude      = ''                     # Colonne qui contient la longitude
+col_x              = ''                     # Colonne qui contient la coordonnée X
+col_y              = ''                     # Colonne qui contient la coordonnée Y
+col_point          = ''                     # Colonne qui contient les coordonnées sous la forme POINT(x y e1 e2)
+col_height         = 'hauteur'              # Colonne qui contient la hauteur du dispositif
+                                            # Dictionnaire pour remplacer des strings indésirables dans le champ col_height
+dic_height         = {
+                     }
+col_lamp           = 'type_ampoule'         # Colonne qui contient le type de la lampe
+parse_lamp         = 0                      # Parsing éventuel du type de lampe
+                                            # Enregistrements qu'il faut ignorer selon le type de lampe (sans majuscule et sans accent)
+list_ignore_lamp   = []
+ignore_empty_lamp  = 0                      # Ignore les enregistrement qui n'ont pas de type de lampe défini
+col_power          = 'puissance'            # Colonne qui contient la puissance
+col_power_alt      = ''                     # Colonne qui contient la puissance (seconde option en cas le premier item est à 0)
+ignore_empty_power = 0                      # Ignore les enregistrement qui n'ont pas de puissance définie
+power_zero_undef   = 0                      # Power set at zero are considered undefined
+col_flux           = ''                     # Colonne qui contient le flux lumineux en lumens
+col_ulr            = 'ulor'                 # Colonne qui contient le ULR
+ulr_factor         = 1                      # Facteur multiplicatif à appliquer à la valeur d'ULR (on attend un ULR entre 0 et 100)
+default_ulr        = 0                      # Utilisation des valeurs par défaut des ULR par type de lampe
+ulr_values         = []                     # Valeur d'ULR par défaut pour les 11 types de lampe
+col_ctemp          = 'Temperature de couleur' # Colonne qui contient la température de couleur
+parse_ctemp        = 0                      # Parsing éventuel de la température de couleur
+col_streetlight    = 'type_lampadaire'      # Colonne qui contient le type du luminaire
+                                            # Enregistrements qu'il faut ignorer selon le type de luminaire (sans majuscule et sans accent)
+list_ignore_sl     = [
+                     ]
+col_comment        = 'Données sources'      # Colonne qui contient un commentaire
+col_tag            = '@%Vérif terrain: %Vérif terrain' # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
+
+#------------------------------------------ Dictionnaires des types de lampe
                                             # Dictionnaire pour détecter les types de lampes. On fait une recherche sur le nom complet
                                             # Lors de la comparaison, tout est converti en minuscule et sans accent.
 dic_lamps_full    = {
-                        'IODURE METALLIQUE': 'IM',
-                        'SOHP TUBULAIRE': 'SHP',
-                        'BALLON FLUORESCENT': 'VM',
-                        'SOHP TUBULAIRE D.BRULEUR': 'SHP',
-                        'SOHP OVOIDE': 'SHP',
-                        'MIXTE': 'VM',
-                        'TUBE FLUORESCENT': 'TF',
-                        'SPHERIQUE BALLON FLUO': 'VM',
-                        'INCANDESCENTE OU HALOGENE': 'INC',
-                        'I P R': 'HAL',
-                        'LAMPE COMPATIBLE HP BF': 'VM',
-                        'SOHP OVOIDE D.BRULEUR': 'SHP',
-                        'SODIUM BASSE PRESSION': 'SBP',
-                        'IDE PROJECTEUR IODE': 'IM',
-                        'PAR 38-56-64 EXTENSIF-WFL':'HAL',
-                        'SODIUM BLANC': 'SHP',
-                        'PAR 38-56-64 EXT.MEDIUM (MFL)': 'HAL',
-                        'PAR 38-56-64 SPOT-(NSP)': 'HAL',
-                        'SOHP TUBULAIRE LUXE': 'SHP',
-                        'AUTRE': 'Inconnu'
+                    'LED 2700 K': 'LED',
+                    'Iodure': 'IM',
+                    'LED <2700 K': 'LED',
+                    'Sodium HP': 'SHP',
+                    'LED': 'LED',
+                    'Vapeur de mercure': 'VM',
+                    'LED 3000 K': 'LED',
+                    'Inconnu': 'Inconnu',
+                    'Fluo compacte': 'FC',
+                    'LED 4000 K': 'LED',
+                    'Incandescence': 'INC',
+                    'Sodium BP Halogène': 'SBP',
+                    'Halogénures métalliques': 'IM',
+                    'LED > 4000 K': 'LED',
+                    'Tube fluorescent': 'TF',
+                    'Autre': 'Inconnu'
                     }
                                             # Dictionnaire pour détecter les types de lampes. On fait une recherche sur la partie du nom spécifiée.
                                             # Lors de la comparaison, tout est converti en minuscule et sans accent.
 dic_lamps_part    = {
                     }
 
-                                            # Dictionnaire pour associer des points en latitude / longitude à des agglomérations (nom et INSEE)
-dic_loc_fixes =     {
-                    }
-dic_height        = {
-                    }
-                                            # Enregistrements qu'il faut ignorer selon le type de luminaire (sans majuscule et sans accent)
-list_ignore_sl    = [
-                    ]
-                                            # Enregistrements qu'il faut ignorer selon l'identifiant (sans majuscule et sans accent)
-list_ignore_ref  = [
-                   ]
-                                            # Enregistrements qu'il faut ignorer selon le type de lampe (sans majuscule et sans accent)
-list_ignore_lamp        = [
-                            'abribus', 'colonne publicitaire', 'cabine telephonique', 'mupi', 'mupi senior', 'ris'
-                          ]
-                                            # Enregistrements qu'il faut ignorer selon le type de lampe (sans majuscule et sans accent)
+
 ```
