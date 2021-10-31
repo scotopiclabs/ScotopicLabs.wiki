@@ -8,4 +8,15 @@ Otus est entièrement écrit en Python 3 et possède une interface graphique qui
 
 # Référence du logiciel Otus
 
+_A développer_
+
+# Utilisation du logiciel Otus
+
+## Méthodologie de simulation en cœur de nuit
+
+La simulation en cœur de nuit correspond à une situation où l’éclairage public des communes qui pratiquent l’extinction est éteint. Ce type de simulation est généralement réalisé à partir de jeux de radiances satellite VIIRS-DNB. En effet, le satellite SUOMI-NPP (qui embarque l’instrument VIIRS-DNB) est en position anti-solaire et réalise ses prises de vue vers 1h du matin en heure solaire. On considère qu’à cette heure les éclairages publics des communes pratiquant l’extinction sont éteints.
+
+Le tableau suivant décrit la méthodologie pas à pas en utilisant les deux logiciels Otus (simulation de la pollution lumineuses et utilitaires) et QGIS (logiciel SIG).
+
+
 
