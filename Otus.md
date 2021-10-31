@@ -19,7 +19,7 @@ La simulation en cœur de nuit correspond à une situation où l’éclairage pu
 Le tableau suivant décrit la méthodologie pas à pas en utilisant les deux logiciels Otus (simulation de la pollution lumineuses et utilitaires) et QGIS (logiciel SIG).
 
 |**Etape**|**Otus**|**QGIS**|
-| :-: | :-: | :-: |
+| :- | :- | :- |
 |1||<p>Définition de la zone de simulation centrée sur le territoire d’étude. Il faut inclure une large zone autour du territoire d’étude de façon à bien prendre en compte les sources de radiance importantes dans un rayon d’au moins 50 kilomètres autour du centre de la zone d’étude (ce rayon peut être inférieur ou supérieur selon la zone d’étude considérée).</p><p>Copier ensuite les coordonnées de la zone affichée dans QGIS à l’aide de l’outil « Copy Canvas Extent » présent dans la barre d’outils « Lat Lon Tools Toolbar ».</p>|
 |2|Coller les coordonnées dans Otus à l’aide de la commande « Boundaries / Paste boundaries from clipboard ». Les coordonnées correctes sont maintenant affichées dans la zone « Boundaries » de l’interface d’Otus.||
 |3|<p>Positionner les options suivantes dans Otus pour pouvoir réaliser une simulation S (simulation à partir uniquement de radiance satellite) :</p><p>- Mode de simulation R</p><p>- Dans les options de simulation à partir des radiances, utiliser l’option « Satellite » dans la zone « Radiance simulation mode ». Ne pas cocher l’option « Use declared discrete light sources ». En effet, on n’utilisera ici que les radiances satellite.</p><p>- Positionner correctement le jeu de radiance à utiliser, par exemple le jeu de radiance VNL V2 de 2020. Pour les années VNL V2 2014 à 2020, cocher l’option « Use stray-light corrected data » (ne pas utiliser cette option pour les années 2012 et 2013.</p>||
