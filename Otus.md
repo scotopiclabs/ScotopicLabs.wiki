@@ -27,7 +27,7 @@ Le tableau suivant décrit la méthodologie pas à pas en utilisant les deux log
 |5|Lancer la simulation avec le bouton « Run ».||
 |6||Géoréférencer le résultat de la simulation dans QGIS à l’aide de la commande « Raster / Georeferencer… ». Utiliser pour cela le fichier avec l’extension « .points » produit par Otus. Appliquer une opacité de 40% sur la couche créée de manière à voir le fond de carte et à adoucir les contours des zones de points lumineux.|
 
-Méthodologie de simulation d’extrémités de nuit
+## Méthodologie de simulation d’extrémités de nuit
 
 La pratique de l’extinction en cœur de nuit devient de plus en plus large au fil des années. Il suffit pour s’en convaincre de réaliser des simulations de la pollution lumineuse sur un territoire sur plusieurs années en utilisant le jeu de données de radiance satellite VNL V2 qui fournit des données relativement bien calibrées entre 2014 et 2020. Les résultats de simulation sont superposés pour créer une animation et l’on peut voir dans de nombreux cas des territoires ruraux s’assombrir au fil des années. Il devient donc critique de pouvoir réaliser des simulations représentatives des situations en extrémités de nuit qui deviennent dans les faits très différentes de celles en cœur de nuit. Cette section décrit la méthodologie utilisée à l’aide des logiciels Otus et QGIS pour simuler une situation en extrémités de nuit.
 
