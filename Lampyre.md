@@ -30,8 +30,8 @@ Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.
 `python lampyre.py params_verdun`
 
 L'argument `<format de sortie>` est optionnel. Il peut prendre deux valeurs:
-- `otus': la sortie de Lampyre est produite au format standard Otus. C'est la valeur par défaut si le format de sortie n'est pas spécifié sur la ligne de commande;
-- 'fdr': la sortie de Lampyre est produite au format FDR (France Data Réseau).
+- `otus`: la sortie de Lampyre est produite au format standard Otus. C'est la valeur par défaut si le format de sortie n'est pas spécifié sur la ligne de commande;
+- `fdr`: la sortie de Lampyre est produite au format FDR (France Data Réseau).
 
 # Syntaxe du fichier de paramètres
 
