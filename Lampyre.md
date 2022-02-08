@@ -182,9 +182,9 @@ dic_lamps_full = {
 }
 ```
 
-# Format de sortie
+# Format de sortie Otus
 
-Le format de sortie de Lampyre est un format textuel avec la tabulation comme séparateur. Les colonnes suivantes sont produites dans les fichiers de sortie:
+Le format de sortie Otus de Lampyre est un format textuel avec la tabulation comme séparateur. Les colonnes suivantes sont produites dans les fichiers de sortie:
 - `Town Code` Code INSEE de la commune à laquelle appartient le point lumineux (string)
 - `Town Name` Nom de la commune à laquelle appartient le point lumineux (string)
 - `Reference` Référence unique pour le point lumineux (string)
@@ -200,6 +200,24 @@ Le format de sortie de Lampyre est un format textuel avec la tabulation comme s�
 - `Height` Hauteur du point lumineux en mètres avec le `.` comme séparateur décimal (float)
 - `Tag` Tag associé au point lumineux (string)
 - `Comment` Commentaire associé au point lumineux (string)
+
+# Type de lampe standards
+
+Les codes des types de lampe standards qu'il est recommandé d'utiliser en sortie de Lampyre sont les suivants:
+
+Type de lampe| Code
+-------------|-----
+Inconnu | `Inconnu`
+Sodium basse pression | `SBP`
+Sodium haute pression | `SHP`
+Lampe à incandescence | `INC`
+Halogène | `HAL`
+Vapeurs de mercure (ballon fluo) | `VM`
+Lampe aux halogénures métalliques (ou iodures métalliques) | `IM`
+Tube fluorescent | `TF`
+Lampe fluo-compacte | `FC`
+Lampe à induction | `LED`
+LED | `SBP`
 
 # Exemple complet
 
