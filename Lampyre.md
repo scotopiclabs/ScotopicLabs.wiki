@@ -216,8 +216,8 @@ Vapeurs de mercure (ballon fluo) | `VM`
 Lampe aux halogénures métalliques (ou iodures métalliques) | `IM`
 Tube fluorescent | `TF`
 Lampe fluo-compacte | `FC`
-Lampe à induction | `LED`
-LED | `SBP`
+Lampe à induction | `IND`
+LED | `LED`
 
 # Exemple complet
 
