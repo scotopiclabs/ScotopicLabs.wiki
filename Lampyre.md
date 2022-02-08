@@ -21,13 +21,17 @@ Il est recommandé d'utiliser l'environnement *Anaconda 3* pour faciliter l'inst
 
 # Syntaxe de lancement
 
-Le traitement Lampyre doit être lancé depuis le dossier où se trouve le script `lampyre.py`. Le nom du fichier de paramètres, qui peut être quelconque au choix de l'utilisateur, doit posséder une extension `.py`. Le lancement de la commande se fait en spécifiant en unique argument du script le nom du fichier de paramètres en indiquant ou pas l'extension `.py`. La syntaxe de lancement est donc:
+Le traitement Lampyre doit être lancé depuis le dossier où se trouve le script `lampyre.py`. Le nom du fichier de paramètres, qui peut être quelconque au choix de l'utilisateur, doit posséder une extension `.py`. Le lancement de la commande se fait en spécifiant en unique argument du script le nom du fichier de paramètres en indiquant ou pas l'extension `.py`. La syntaxe de lancement est la suivante:
 
-`python lampyre.py <nom du fichier de paramètres>`
+`python lampyre.py <nom du fichier de paramètres> [<format de sortie>]`
 
 Par exemple, si l'on souhaite utiliser un fichier de paramètres `params_verdun.py`, le lancement du traitement se fait avec la commande suivante:
 
 `python lampyre.py params_verdun`
+
+L'argument `<format de sortie>` est optionnel. Il peut prendre deux valeurs:
+- `otus': la sortie de Lampyre est produite au format standard Otus. C'est la valeur par défaut si le format de sortie n'est pas spécifié sur la ligne de commande;
+- 'fdr': la sortie de Lampyre est produite au format FDR (France Data Réseau).
 
 # Syntaxe du fichier de paramètres
 
