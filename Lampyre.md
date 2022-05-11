@@ -1,6 +1,6 @@
 Lampyre est un script Python qui permet de traiter des données de points lumineux dans des formats variés et de produire en sortie les mêmes données dans un format normalisé (utilisable en particulier par Otus, le logiciel de simulation de la pollution lumineuse de DarkSkyLab).
 
-> Cette documentation se rapporte à la version **1.6** de Lampyre (2022-02-08)
+> Cette documentation se rapporte à la version **1.7** de Lampyre (2022-05-11)
 
 # Principe
 
@@ -87,6 +87,8 @@ Paramètre | Type | Statut | Description
 `col_x` | string | Optionnel | **Spécification du nom de la colonne qui contient la coordonnée X.**<br>Les coordonnées (X, Y) des points lumineux peuvent être extrait à l'aide de ces paramètres uniquement pour les fichiers de données au format CSV, TXT ou XLS. Si ces paramètres sont utilisés, le paramètre `source_crs` doit être renseigné de manière à pouvoir transformer les coordonnées (X, Y) en coordonnées géographiques WGS 84. L'utilisation des champs `col_x` et `col_y` est incompatibles avec l'utilisation des champs `col_latitude` et `col_longitude`.
 `col_y` | string | Optionnel | **Spécification du nom de la colonne qui contient la coordonnée Y.**<br>Ce paramètre doit être spécifié conjointement avec le paramètre `col_x`.
 `col_point` | string | Optionnel | **Spécification du nom de la colonne qui contient les coordonnées sous la forme POINT(x y e1 e2).**<br>Il doit y avoir au minimum 2 arguments dans la déclaration des points qui correspondent aux coordonnées x et y (qui doivent être les 2 premiers arguments des points). L'utilisation de ce champ est incompatible avec l'utilisation des champs `col_latitude`, `col_longitude`, `col_x` et `col_y`. Il requiert impérativement que le champ `source_crs` soit renseigné lui aussi. Le séparateur décimal des points peut être un `.` ou une `,`.
+`col_geometry` | string | Optionnel | **Spécification du nom de la colonne qui contient les coordonnées sous la forme d'un champ textuel unique dans les fichiers d'entrée au format CSV.**<br>Le champ textuel doit inclure la latitude et la longitude séparées par une virgule (dans un sense ou dans l'autre). Ce champ doit obligatoirement être complété par la définition du champ `geometry_type` qui définit la syntaxe du champ de géométrie. L'utilisation de ce champ est incompatible avec l'utilisation des champs `col_latitude`, `col_longitude`, `col_x` et `col_y`. Le séparateur décimal des points doit être un `.`.
+`geometry_type` | string | Optionnel | **Spécification du format utilisé pour la déclaration des coordonnées à l'aide du paramètre `col_geometry`.**<br>Les valeurs définies à ce jour sont `lat_lon` où sont définis successivment la latitude et la longitude séparés par une virgule et `lon_lat` pour l'ordre inverse.
 `col_height` | string /&nbsp;list | Optionnel | **Spécification du nom de la colonne qui contient la hauteur du dispositif.**<br>Les hauteurs doivent être exprimées en mètres dans les fichiers d'entrée. Il est possible de spécifier plusieurs noms de colonne à l'aide d'une liste dans le cas où l'on traite dans un même fichier de paramètres plusieurs fichiers d'entrée avec des noms de colonne différents. Lampyre accepte des valeurs pour ce champ avec des formats variés: séparateurs décimal `,` ou `.`, 'caractères `m` et `c`, présence d'espaces, valeur `sol`.
 `dic_height` | dictionary | Optionnel | **Dictionnaire pour remplacer des strings indésirables dans le champ `col_height`.**<br>Ce dictionnaire peut être utilisé pour éliminer les valeurs non valides présentes dans les données en ce qui concerne la hauteur des dispositifs. Il suffit d'associer une chaîne de caractère à une autre (par exemple une chaîne vide) dans le dictionnaire.<br><br>_Exemple:_<br>```dic_height = {'.ENCASTRE': '', 'INCONNU': ''}```
 `col_lamp` | string /&nbsp;list | Optionnel | **Spécification du nom de la colonne qui contient le type de la lampe.**<br>Il est possible de spécifier plusieurs noms de colonne à l'aide d'une liste dans le cas où l'on traite dans un même fichier de paramètres plusieurs fichiers d'entrée avec des noms de colonne différents. Il est conseillé de toujours se ramener à un des 11 types fondamentaux de lampes à l'aide des dictionnaires sur les types de lampe (voir plus bas). Les 11 types fondamentaux sont les suivants: `Inconnu`, `SBP` (sodium basse pression), `SHP` (sodium haute pression), `INC` (incandescence), `HAL` (halogène), `VM` (vapeurs de mercure), `IM` (iodures métalliques ou halogénures métalliques), `TF` (tube fluorescent), `FC` (fluocompacte), `IND` (induction), et `LED` (LED). Si la valeur du champ contient le caractère `/`, on utilise la première valeur trouvée dans la déclaration multiple. Si la champ `parse_lamp` est positionné à `1`, les valeurs du champ `col_lamp` seront interprétés pour extraire à la fois le type de la lampe et la puissance (voir ci-dessous).<br><br>_Exemple:_<br>```col_lamp = ['TYPE_SOURC', 'Libell? _1', 'TYPE_LAMPE', 'Source/Typ']```
@@ -142,6 +144,19 @@ col_streetlight    = ''                     # Colonne qui contient le type du lu
 col_comment        = ''                     # Colonne qui contient un commentaire
 col_tag            = '@name_reference'      # Colonne qui contient un tag (ou bien une déclaration d'assemblage)
 ```
+
+## Paramètres de colonnes spécifiques au format FDR
+
+Les paramètres suivantes sont spécifiquement utilisés pour le format FDR de sortie.
+
+Paramètre | Type | Statut | Description
+----------|------|--------|------------
+`col_nightprofile` | string | Optionnel | **Déclaration d'un profile nocturne pour la sortie FDR.**<br> Ce paramètre permet de déclarer un champ où sont fournies des informations concernant le profil nocturne (allumage et extinction) du point lumineux. Il est possible de renommer les profils nocturnes à l'aide du dictionnaire `dic_nightprofile`.`
+`dic_nightprofile` | dictionary | Optionnel | **Déclaration d'un dictionnaire pour les profils nocturnes.**<br> Ce dictionnaire permet de renommer des profils noturnes déclarés à l'aide du paramètre `col_nightprofile`.`
+`col_dimming` | string | Optionnel | **Déclaration d'une plage de variation pour la sortie FDR.**<br> Ce paramètre permet de déclarer un champ où sont fournies des informations concernant d'éventuelles plages de variation du point lumineux. Il est possible de renommer les plages de variation à l'aide du dictionnaire `dic_dimming`.`
+`dic_dimming` | dictionary | Optionnel | **Déclaration d'un dictionnaire pour les plages de variation.**<br> Ce dictionnaire permet de renommer des plages de variation déclarées à l'aide du paramètre `col_dimming`.`
+`col_adaptative` | string | Optionnel | **Déclaration d'un éclairage adaptatif pour la sortie FDR.**<br> Ce paramètre permet de déclarer un champ où sont fournies des informations concernant un éventuel éclairage adaptatif du point lumineux. Il est possible de renommer les éclairages adaptatifs à l'aide du dictionnaire `dic_adaptative`.`
+`dic_adaptative` | dictionary | Optionnel | **Déclaration d'un dictionnaire pour les éclairages adaptatifs.**<br> Ce dictionnaire permet de renommer des éclairages adaptatifs déclarées à l'aide du paramètre `col_adaptative`.`
 
 ## Shapefiles pour la détermination des communes
 
