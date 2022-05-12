@@ -33,6 +33,8 @@ L'argument `<format de sortie>` est optionnel. Il peut prendre deux valeurs:
 - `otus`: la sortie de Lampyre est produite au format standard Otus. C'est la valeur par défaut si le format de sortie n'est pas spécifié sur la ligne de commande;
 - `fdr`: la sortie de Lampyre est produite au format FDR (France Data Réseau).
 
+Au lancement, Lampyre teste l'existence du fichier de paramètres spécifié et sort proprement s'il n'est pas trouvé.
+
 # Syntaxe du fichier de paramètres
 
 Les fichiers de paramètres doivent strictement se conformer à la syntaxe Python 3. Ils sont directement importés par le script Lampyre, et chaque paramètre peut donc être vu comme une variable globale Python. Les noms des paramètres sont systématiquement en minuscules. Même si la plupart des paramètres sont indiqués comme optionnels, il faut malgré tout qu'il soient déclarés (une chaîne de caractères vide doit être fournie sous la forme `''` ou `""` ou bien s'il s'agit d'une liste une liste vide doit être fournie sous la forme `[]`).
